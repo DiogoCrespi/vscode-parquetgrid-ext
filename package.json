@@ -1,0 +1,128 @@
+{
+  "name": "parquetgrid",
+  "displayName": "ParquetGrid — Local Apache Parquet (.parquet) Viewer & Converter",
+  "description": "Fast, 100% local Apache Parquet (.parquet) viewer, schema profiler, nested cell inspector, and converter for VS Code — zero Python or DuckDB required.",
+  "version": "1.0.0",
+  "publisher": "diogocrespi",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diogocrespi/vscode-parquetgrid-ext"
+  },
+  "bugs": {
+    "url": "https://github.com/diogocrespi/vscode-parquetgrid-ext/issues"
+  },
+  "homepage": "https://github.com/diogocrespi/vscode-parquetgrid-ext#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Data Science",
+    "Formatters",
+    "Visualization"
+  ],
+  "keywords": [
+    "parquet",
+    "apache parquet",
+    "data viewer",
+    "duckdb",
+    "polars",
+    "arrow",
+    "spark",
+    "csv",
+    "excel",
+    "xlsx",
+    "sql",
+    "pydantic",
+    "local"
+  ],
+  "activationEvents": [
+    "onCustomEditor:parquetgrid.viewer",
+    "onCommand:parquetgrid.openActiveFile",
+    "onCommand:parquetgrid.openFile",
+    "onCommand:parquetgrid.activateLicense",
+    "onCommand:parquetgrid.licenseStatus",
+    "onCommand:parquetgrid.deactivateLicense"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "parquetgrid.viewer",
+        "displayName": "ParquetGrid Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.parquet"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "parquetgrid.openActiveFile",
+        "title": "Open Parquet File in ParquetGrid",
+        "category": "ParquetGrid",
+        "icon": "$(table)"
+      },
+      {
+        "command": "parquetgrid.openFile",
+        "title": "Open Apache Parquet (.parquet) File...",
+        "category": "ParquetGrid"
+      },
+      {
+        "command": "parquetgrid.activateLicense",
+        "title": "Activate Pro License Key",
+        "category": "ParquetGrid"
+      },
+      {
+        "command": "parquetgrid.licenseStatus",
+        "title": "Check License Status",
+        "category": "ParquetGrid"
+      },
+      {
+        "command": "parquetgrid.deactivateLicense",
+        "title": "Deactivate Pro License",
+        "category": "ParquetGrid"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "parquetgrid.openActiveFile",
+          "when": "resourceExtname == .parquet",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "parquetgrid.openActiveFile",
+          "when": "resourceExtname == .parquet",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run build && npm run test",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "hyparquet": "^1.35.4",
+    "hyparquet-compressors": "^1.1.6",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.24.2",
+    "hyparquet-writer": "^0.18.13",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.4"
+  }
+}
