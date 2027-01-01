@@ -2,7 +2,7 @@
   "name": "parquetgrid",
   "displayName": "ParquetGrid — Local Apache Parquet (.parquet) Viewer & Converter",
   "description": "Fast, 100% local Apache Parquet (.parquet) viewer, schema profiler, nested cell inspector, and converter for VS Code — zero Python or DuckDB required.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "diogocrespi",
   "license": "MIT",
   "icon": "media/icon.png",

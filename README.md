@@ -2,6 +2,8 @@
 
 Inspect, profile, filter, and convert Apache Parquet (`.parquet`) files directly inside **VS Code**, **Cursor**, and **Windsurf** — **100% locally** in pure JavaScript, with **zero Python, zero DuckDB, and zero native binaries** to install.
 
+![ParquetGrid Pure-JS Apache Parquet Viewer in VS Code](media/preview-main.png)
+
 ## Why ParquetGrid?
 
 Inspecting a `.parquet` file normally forces you to open a Python notebook, spin up DuckDB/Spark, or upload sensitive datasets to a browser tool. ParquetGrid opens `.parquet` files natively inside your editor with full schema & row-group metadata, nested JSON cell inspection, column profiling, and one-click code and format conversion.
@@ -42,7 +44,17 @@ Inspecting a `.parquet` file normally forces you to open a Python notebook, spin
 | **Python Polars & DuckDB** snippet generator | — | **Included** |
 | **Advanced Multi-Column Filter Builder** (AND / OR, `>`, `<`, `=`, empty checks) | — | **Included** |
 
-[Get ParquetGrid Pro (Lifetime License)](https://diogovcrespi.gumroad.com/l/parquetgrid-vscode-pro)
+[Get ParquetGrid Pro ($19 Lifetime)](https://diogovcrespi.gumroad.com/l/parquetgrid-vscode-pro) · [Get the All-3 DataGrid Suite Bundle ($39 — Save $18)](https://diogovcrespi.gumroad.com/l/datagrid-suite-vscode-pro)
+
+## DataGrid Suite — Complete Local Data Toolkit for VS Code
+
+| Extension | Formats | Install |
+| --- | --- | --- |
+| **ParquetGrid** *(this extension)* | Apache Parquet `.parquet` (pure JS, zero Python/DuckDB) | `ext install diogocrespi.parquetgrid` |
+| **SheetGrid** | `.csv`, `.tsv`, `.jsonl`, multi-sheet `.xlsx` | [Install SheetGrid](https://marketplace.visualstudio.com/items?itemName=diogocrespi.sheetgrid) |
+| **SQLiteGrid** | SQLite `.sqlite`, `.db` (pure WASM, inline edit, SQL, Mermaid ER) | [Install SQLiteGrid](https://marketplace.visualstudio.com/items?itemName=diogocrespi.sqlitegrid) |
+
+**Using Cursor, Windsurf, or VSCodium?** Download the latest `.vsix` directly from [GitHub Releases](https://github.com/DiogoCrespi/vscode-parquetgrid-ext/releases) and install via *Extensions → Install from VSIX...*
 
 ## Getting Started
 
